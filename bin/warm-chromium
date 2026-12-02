@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 set -uo pipefail
 
-# An idle Chromium loses its memory: the first document after a few hours then waits up to 20s.
-# A health check only brings part of it back, hence a real render.
+# An idle Chromium loses its memory and the next document then waits up to 30s
+# A health check only brings part of it back, hence a real render
 readonly address="$1"
 readonly page='<!doctype html><html><head><style>p { color: black; }</style></head><body><p>warm-up</p><script>window.status = "OK";</script></body></html>'
-readonly seconds_between_renders=900
+# The memory went back to the system 4 minutes after a render on staging
+readonly seconds_between_renders=60
 
 while true; do
   curl --fail \
